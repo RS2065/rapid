@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunktemplate_html_react)?self.webpackChunktemplate_html_react:self.webpackChunktemplate_html_react=[]).push([[697],{41697(e,t,a){a.r(t)}}]);
