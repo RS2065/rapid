@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="244.5 -8 68 68" width="68" height="68">
+  <!--
+    Ikona strony (pasek przeglądarki): strzałka - papierowy samolot - z logo Rapid (assets/img/logo/logo.svg),
+    kolory jak w logo, bez efektu szkła (czytelność w małym rozmiarze). PNG 180 px (favicon.png) generowany z tego pliku.
+  -->
+  <defs>
+    
+    <clipPath id="icon">
+      <rect x="236" y="3.5" width="80" height="44.5"/>
+    </clipPath>
+
+    <!-- kształt znaku: białe linie = widoczne -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="64">
+      <g fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round">
+        
+        <!-- ikona: papierowy samolot z trzech załamanych linii -->
+        <g stroke-width="7" stroke-linejoin="miter" clip-path="url(#icon)">
+          <path d="M254 5L267.5 26.5L253.5 48"/>
+          <path d="M256 6.5L304 25.2L250 48"/>
+          <path d="M291 4.5L307 26L294.5 48"/>
+        </g>
+      </g>
+    </mask>
+
+    <linearGradient id="blue" x1="0" y1="4" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b8dff"/>
+      <stop offset="1" stop-color="#1a4fd6"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="25.5" x2="0" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5c61"/>
+      <stop offset="0.45" stop-color="#e10309"/>
+      <stop offset="1" stop-color="#a80006"/>
+    </linearGradient>
+    <!-- połysk w górnej części czerwieni -->
+    <linearGradient id="sheen" x1="0" y1="25.5" x2="0" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <g mask="url(#shape)">
+      <!-- niebieska część - jednolita (bez pasków jak w logo, czytelna w małym rozmiarze) -->
+      <rect x="0" y="0" width="340" height="25.6" fill="url(#blue)"/>
+      <!-- czerwona część -->
+      <rect x="0" y="25.6" width="340" height="38.4" fill="url(#red)"/>
+      <rect x="0" y="25.6" width="340" height="12" fill="url(#sheen)"/>
+    </g>
+  </g>
+</svg>
