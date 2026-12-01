@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19 7.5 47 47" width="47" height="47">
+  <!--
+    Ikona strony w wersji demonstracyjnej: litera "T" z logo demo (assets/img/logo/logo-demo.svg).
+    PNG 180 px (favicon-demo.png) generowany z tego pliku.
+  -->
+  <defs>
+    <!-- przycięcie liter do linii bazowej (y=48) -->
+    <clipPath id="baseline">
+      <rect x="0" y="0" width="246" height="48"/>
+    </clipPath>
+
+    <mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="64">
+      <g fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+        <g transform="matrix(1 0 -0.19 1 9.12 0)" clip-path="url(#baseline)">
+          <!-- T -->
+          <path d="M20 12.25H52M36 12.25V51"/>
+          
+          
+        </g>
+      </g>
+    </mask>
+
+    <linearGradient id="blue" x1="0" y1="4" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b8dff"/>
+      <stop offset="1" stop-color="#1a4fd6"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="25.5" x2="0" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5c61"/>
+      <stop offset="0.45" stop-color="#e10309"/>
+      <stop offset="1" stop-color="#a80006"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="25.5" x2="0" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <g mask="url(#shape)">
+      <!-- niebieska część - jednolita (bez pasków jak w logo, czytelna w małym rozmiarze) -->
+      <rect x="0" y="0" width="160" height="25.6" fill="url(#blue)"/>
+      <rect x="0" y="25.6" width="160" height="38.4" fill="url(#red)"/>
+      <rect x="0" y="25.6" width="160" height="12" fill="url(#sheen)"/>
+    </g>
+  </g>
+</svg>
