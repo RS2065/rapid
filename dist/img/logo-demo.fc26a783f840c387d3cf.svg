@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 0 122 64" width="122" height="64">
+  <!--
+    Logo wersji demonstracyjnej (npm run start:demo / release:demo / package:demo): napis "TAX" w stylu logo strony
+    (pochylone litery z linii o stałej grubości, niebieskie paski u góry, czerwień u dołu, efekt szkła).
+    Do zastąpienia własnym znakiem - wysokość w CSS, szerokość z proporcji viewBox.
+  -->
+  <defs>
+    <!-- przycięcie liter do linii bazowej (y=48) -->
+    <clipPath id="baseline">
+      <rect x="0" y="0" width="246" height="48"/>
+    </clipPath>
+
+    <mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="64">
+      <g fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round">
+        <g transform="matrix(1 0 -0.19 1 9.12 0)" clip-path="url(#baseline)">
+          <!-- T -->
+          <path d="M20 12.25H52M36 12.25V51"/>
+          <!-- A -->
+          <path d="M58 51L74 12.25L90 51M63.8 37H84.2"/>
+          <!-- X -->
+          <path d="M96 12.25L122 51M122 12.25L96 51"/>
+        </g>
+      </g>
+    </mask>
+
+    <linearGradient id="blue" x1="0" y1="4" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9cc0ff"/>
+      <stop offset="1" stop-color="#2f62d6"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="25.5" x2="0" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5c61"/>
+      <stop offset="0.45" stop-color="#e10309"/>
+      <stop offset="1" stop-color="#a80006"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="25.5" x2="0" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glass" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="2" specularConstant="0.4" specularExponent="30"
+        lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="235" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="glow"/>
+      <feColorMatrix in="glow" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.3 0" result="glowSoft"/>
+      <feMerge>
+        <feMergeNode in="glowSoft"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="specIn"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#glass)">
+    <g mask="url(#shape)">
+      <g fill="url(#blue)" fill-opacity="0.95">
+        <rect x="0" y="4" width="160" height="2.6"/>
+        <rect x="0" y="8.6" width="160" height="2.6"/>
+        <rect x="0" y="13.1" width="160" height="2.6"/>
+        <rect x="0" y="17.5" width="160" height="2.6"/>
+        <rect x="0" y="21.9" width="160" height="2.6"/>
+      </g>
+      <rect x="0" y="25.6" width="160" height="38.4" fill="url(#red)" fill-opacity="0.96"/>
+      <rect x="0" y="25.6" width="160" height="12" fill="url(#sheen)"/>
+    </g>
+  </g>
+</svg>
